@@ -1,0 +1,3604 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match finance app design brief */
+  --background: #ffffff;
+  --foreground: #4b5563;
+  --card: #f9fafb;
+  --card-foreground: #4b5563;
+  --popover: #ffffff;
+  --popover-foreground: #4b5563;
+  --primary: #0891b2;
+  --primary-foreground: #ffffff;
+  --secondary: #6366f1;
+  --secondary-foreground: #ffffff;
+  --muted: #f9fafb;
+  --muted-foreground: #4b5563;
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+  --destructive: #d9534f;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #ffffff;
+  --ring: #6366f1;
+  --chart-1: #fbbf24;
+  --chart-2: #34d399;
+  --chart-3: #fb7185;
+  --chart-4: #60a5fa;
+  --chart-5: #c084f5;
+  --radius: 0.5rem;
+  --sidebar: #f9fafb;
+  --sidebar-foreground: #4b5563;
+  --sidebar-primary: #0891b2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #6366f1;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #6366f1;
+}
+
+.dark {
+  /* Enhanced dark mode colors for better contrast */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #06b6d4;
+  --primary-foreground: #0a0a0a;
+  --secondary: #7c3aed;
+  --secondary-foreground: #fafafa;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1aa;
+  --accent: #1a1a1a;
+  --accent-foreground: #fafafa;
+  --destructive: #dc2626;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #7c3aed;
+  --chart-1: #f59e0b;
+  --chart-2: #10b981;
+  --chart-3: #f43f5e;
+  --chart-4: #3b82f6;
+  --chart-5: #8b5cf6;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #06b6d4;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #7c3aed;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Added smooth transitions for theme changes */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+
+  /* Added smooth transitions for all themed elements */
+  .transition-colors {
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  }
+}
+
+
+import type React from "react"
+import type { Metadata } from "next"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import { Analytics } from "@vercel/analytics/next"
+import { AuthProvider } from "@/components/auth-provider"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Suspense } from "react"
+import "./globals.css"
+
+export const metadata: Metadata = {
+  title: "💸 Smart Finance AI",
+  description: "Your Companion Guide & Maintenance Bot",
+  generator: "v0.app",
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
+          <Suspense fallback={<div>Loading...</div>}>
+            <AuthProvider>{children}</AuthProvider>
+          </Suspense>
+        </ThemeProvider>
+        <Analytics />
+      </body>
+    </html>
+  )
+}
+
+
+"use client"
+
+import { useAuth } from "@/components/auth-provider"
+import { LoginForm } from "@/components/login-form"
+import { Dashboard } from "@/components/dashboard"
+
+export default function Home() {
+  const { isAuthenticated } = useAuth()
+
+  if (!isAuthenticated) {
+    return <LoginForm />
+  }
+
+  return <Dashboard />
+}
+
+
+"use client"
+
+import type React from "react"
+
+import { useState, useRef } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { useToast } from "@/hooks/use-toast"
+import { Upload, FileText, Download } from "lucide-react"
+import type { Expense } from "@/lib/types"
+
+interface AddExpenseFormProps {
+  onAddExpense: (expense: Expense) => void
+}
+
+const categoryEmojis = {
+  Food: "🍔",
+  Groceries: "🛒",
+  Medicines: "💊",
+  Bills: "📄",
+  Other: "📦",
+}
+
+export function AddExpenseForm({ onAddExpense }: AddExpenseFormProps) {
+  const [category, setCategory] = useState<Expense["category"] | "">("")
+  const [amount, setAmount] = useState("")
+  const [date, setDate] = useState(new Date().toISOString().split("T")[0])
+  const [description, setDescription] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [receiptFile, setReceiptFile] = useState<File | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const { toast } = useToast()
+
+  const handleReceiptUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      // Check file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: "File too large",
+          description: "Please select a file smaller than 5MB.",
+          variant: "destructive",
+        })
+        return
+      }
+
+      // Check file type
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"]
+      if (!allowedTypes.includes(file.type)) {
+        toast({
+          title: "Invalid file type",
+          description: "Please select an image (JPEG, PNG, WebP) or PDF file.",
+          variant: "destructive",
+        })
+        return
+      }
+
+      setReceiptFile(file)
+    }
+  }
+
+  const exportToPDF = () => {
+    if (!category || !amount) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in category and amount before exporting.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Create a simple text-based PDF content
+    const pdfContent = `
+EXPENSE REPORT
+==============
+
+Category: ${category}
+Amount: ₹${amount}
+Date: ${date}
+Description: ${description || "N/A"}
+Receipt: ${receiptFile ? receiptFile.name : "No receipt attached"}
+
+Generated on: ${new Date().toLocaleString()}
+    `.trim()
+
+    // Create and download the file
+    const blob = new Blob([pdfContent], { type: "text/plain" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `expense-${category}-${date}.txt`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+
+    toast({
+      title: "Export Successful",
+      description: "Expense data has been exported as a text file.",
+    })
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!category || !amount) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsLoading(true)
+
+    let receiptUrl = ""
+    let receiptName = ""
+
+    if (receiptFile) {
+      // In a real app, you would upload to a cloud storage service
+      // For demo purposes, we'll create a local URL
+      receiptUrl = URL.createObjectURL(receiptFile)
+      receiptName = receiptFile.name
+    }
+
+    const expense: Expense = {
+      id: Date.now().toString(),
+      category: category as Expense["category"],
+      amount: Number.parseFloat(amount),
+      date,
+      description: description || undefined,
+      receiptUrl: receiptUrl || undefined,
+      receiptName: receiptName || undefined,
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    onAddExpense(expense)
+
+    // Reset form
+    setCategory("")
+    setAmount("")
+    setDate(new Date().toISOString().split("T")[0])
+    setDescription("")
+    setReceiptFile(null)
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ""
+    }
+    setIsLoading(false)
+
+    toast({
+      title: "Expense Added! 💸",
+      description: `₹${amount} expense for ${category} has been recorded.`,
+    })
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg md:text-xl">💸 Add New Expense</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="category">Category *</Label>
+              <Select value={category} onValueChange={(value) => setCategory(value as Expense["category"])}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select category" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(categoryEmojis).map(([cat, emoji]) => (
+                    <SelectItem key={cat} value={cat}>
+                      <span className="flex items-center gap-2">
+                        {emoji} {cat}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="amount">Amount (₹) *</Label>
+              <Input
+                id="amount"
+                type="number"
+                placeholder="0.00"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="date">Date *</Label>
+            <Input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="description">Description (Optional)</Label>
+            <Textarea
+              id="description"
+              placeholder="Add a note about this expense..."
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={3}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Receipt Attachment (Optional)</Label>
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => fileInputRef.current?.click()}
+                className="flex items-center gap-2"
+              >
+                <Upload className="h-4 w-4" />
+                {receiptFile ? "Change Receipt" : "Attach Receipt"}
+              </Button>
+              {receiptFile && (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <FileText className="h-4 w-4" />
+                  {receiptFile.name}
+                </div>
+              )}
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,.pdf"
+              onChange={handleReceiptUpload}
+              className="hidden"
+            />
+            <p className="text-xs text-muted-foreground">Supported formats: JPEG, PNG, WebP, PDF (max 5MB)</p>
+          </div>
+
+          <div className="flex gap-2">
+            <Button type="submit" className="flex-1" disabled={isLoading}>
+              {isLoading ? "Adding Expense..." : "Add Expense 💰"}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={exportToPDF}
+              className="flex items-center gap-2 bg-transparent"
+            >
+              <Download className="h-4 w-4" />
+              Export
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  )
+}
+
+"use client"
+
+import type React from "react"
+
+import { useState, useRef, useEffect } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { Separator } from "@/components/ui/separator"
+import { Bot, User, Send, Loader2, TrendingUp, DollarSign, Target, Calendar } from "lucide-react"
+import { useLocalStorage } from "@/hooks/use-local-storage"
+import type { Expense, Income, Goal, Reminder } from "@/lib/types"
+
+interface Message {
+  id: string
+  role: "user" | "assistant"
+  content: string
+  timestamp: Date
+}
+
+interface AIChatbotProps {
+  expenses: Expense[]
+  incomes: Income[]
+  goals: Goal[]
+  reminders: Reminder[]
+}
+
+export function AIChatbot({ expenses, incomes, goals, reminders }: AIChatbotProps) {
+  const [messages, setMessages] = useLocalStorage<Message[]>("financeApp_chatMessages", [])
+  const [input, setInput] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const scrollAreaRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight
+    }
+  }, [messages])
+
+  const getFinancialContext = () => {
+    const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+    const totalIncome = incomes.reduce((sum, income) => sum + income.amount, 0)
+    const activeGoals = goals.filter((goal) => goal.currentAmount < goal.targetAmount)
+    const activeReminders = reminders.filter((reminder) => !reminder.completed)
+
+    const currentMonth = new Date().toISOString().slice(0, 7)
+    const monthlyExpenses = expenses
+      .filter((expense) => expense.date.startsWith(currentMonth))
+      .reduce((sum, expense) => sum + expense.amount, 0)
+
+    const monthlyIncome = incomes
+      .filter((income) => income.date.startsWith(currentMonth))
+      .reduce((sum, income) => sum + income.amount, 0)
+
+    const expensesByCategory = expenses.reduce(
+      (acc, expense) => {
+        acc[expense.category] = (acc[expense.category] || 0) + expense.amount
+        return acc
+      },
+      {} as Record<string, number>,
+    )
+
+    return {
+      totalExpenses,
+      totalIncome,
+      monthlyExpenses,
+      monthlyIncome,
+      netWorth: totalIncome - totalExpenses,
+      activeGoals: activeGoals.length,
+      activeReminders: activeReminders.length,
+      expensesByCategory,
+      recentExpenses: expenses.slice(-5),
+      upcomingGoalDeadlines: activeGoals.filter((goal) => {
+        const deadline = new Date(goal.deadline)
+        const now = new Date()
+        const daysUntilDeadline = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+        return daysUntilDeadline <= 30 && daysUntilDeadline > 0
+      }),
+    }
+  }
+
+  const generateFinancialAdvice = async (userMessage: string) => {
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+          context: getFinancialContext(),
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to get AI response")
+      }
+
+      const data = await response.json()
+      return data.response
+    } catch (error) {
+      console.error("AI Chat Error:", error)
+      // Fallback to local financial advice if API fails
+      return generateLocalFinancialAdvice(userMessage)
+    }
+  }
+
+  const generateLocalFinancialAdvice = async (userMessage: string) => {
+    const context = getFinancialContext()
+
+    // Simulate AI response based on financial context
+    let response = ""
+
+    if (userMessage.toLowerCase().includes("budget") || userMessage.toLowerCase().includes("spending")) {
+      if (context.monthlyExpenses > context.monthlyIncome) {
+        response = `I notice you're spending ₹${context.monthlyExpenses.toFixed(2)} this month but only earned ₹${context.monthlyIncome.toFixed(2)}. You're overspending by ₹${(context.monthlyExpenses - context.monthlyIncome).toFixed(2)}. 
+
+Here are some suggestions:
+• Review your ${Object.entries(context.expensesByCategory).sort(([, a], [, b]) => b - a)[0][0]} expenses (₹${Object.entries(
+          context.expensesByCategory,
+        )
+          .sort(([, a], [, b]) => b - a)[0][1]
+          .toFixed(2)}) - this is your highest category
+• Set a monthly budget limit for each category
+• Consider the 50/30/20 rule: 50% needs, 30% wants, 20% savings`
+      } else {
+        response = `Great job! You're managing your budget well this month. You've spent ₹${context.monthlyExpenses.toFixed(2)} and earned ₹${context.monthlyIncome.toFixed(2)}, leaving you with ₹${(context.monthlyIncome - context.monthlyExpenses).toFixed(2)} surplus.
+
+Consider:
+• Investing the surplus in your goals
+• Building an emergency fund (3-6 months of expenses)
+• Reviewing if you can optimize any expense categories`
+      }
+    } else if (userMessage.toLowerCase().includes("goal") || userMessage.toLowerCase().includes("save")) {
+      if (context.activeGoals > 0) {
+        response = `You have ${context.activeGoals} active savings goals. ${context.upcomingGoalDeadlines.length > 0 ? `${context.upcomingGoalDeadlines.length} goals have deadlines within 30 days.` : ""}
+
+Tips for achieving your goals:
+• Automate savings - set up automatic transfers
+• Use the surplus from your budget (₹${Math.max(0, context.monthlyIncome - context.monthlyExpenses).toFixed(2)}) toward goals
+• Consider the "pay yourself first" principle
+• Break large goals into smaller milestones`
+      } else {
+        response = `I don't see any active savings goals. Setting financial goals is crucial for building wealth! 
+
+Consider setting goals for:
+• Emergency fund (3-6 months of expenses: ₹${(context.monthlyExpenses * 3).toFixed(2)} - ₹${(context.monthlyExpenses * 6).toFixed(2)})
+• Vacation or major purchase
+• Retirement savings
+• Investment portfolio`
+      }
+    } else if (userMessage.toLowerCase().includes("expense") || userMessage.toLowerCase().includes("cost")) {
+      const topCategory = Object.entries(context.expensesByCategory).sort(([, a], [, b]) => b - a)[0]
+      response = `Your expense analysis:
+
+Total expenses: ₹${context.totalExpenses.toFixed(2)}
+This month: ₹${context.monthlyExpenses.toFixed(2)}
+Top category: ${topCategory[0]} (₹${topCategory[1].toFixed(2)})
+
+Recent expense trends:
+${context.recentExpenses.map((expense) => `• ${expense.category}: ₹${expense.amount.toFixed(2)} - ${expense.description || "No description"}`).join("\n")}
+
+Consider tracking patterns and setting category-wise budgets to optimize spending.`
+    } else if (userMessage.toLowerCase().includes("income") || userMessage.toLowerCase().includes("earn")) {
+      response = `Your income overview:
+
+Total income: ₹${context.totalIncome.toFixed(2)}
+This month: ₹${context.monthlyIncome.toFixed(2)}
+Net worth: ₹${context.netWorth.toFixed(2)}
+
+${context.netWorth > 0 ? "Positive net worth - great job!" : "Consider increasing income or reducing expenses to improve your financial position."}
+
+Ways to boost income:
+• Freelancing or side hustles
+• Skill development for promotions
+• Passive income streams
+• Investment returns`
+    } else {
+      response = `I'm your AI financial assistant! I can help you with:
+
+📊 **Budget Analysis** - Ask about your spending patterns
+💰 **Income Optimization** - Discuss ways to increase earnings  
+🎯 **Goal Planning** - Set and track financial objectives
+💸 **Expense Management** - Analyze and optimize spending
+📈 **Financial Health** - Overall financial wellness tips
+
+Your current snapshot:
+• Total Income: ₹${context.totalIncome.toFixed(2)}
+• Total Expenses: ₹${context.totalExpenses.toFixed(2)}
+• Net Position: ₹${context.netWorth.toFixed(2)}
+• Active Goals: ${context.activeGoals}
+• Pending Reminders: ${context.activeReminders}
+
+What would you like to discuss about your finances?`
+    }
+
+    return response
+  }
+
+  const handleSendMessage = async () => {
+    if (!input.trim() || isLoading) return
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: "user",
+      content: input.trim(),
+      timestamp: new Date(),
+    }
+
+    setMessages((prev) => [...prev, userMessage])
+    setInput("")
+    setIsLoading(true)
+
+    try {
+      // Simulate AI processing delay
+      await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 2000))
+
+      const aiResponse = await generateFinancialAdvice(userMessage.content)
+
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: aiResponse,
+        timestamp: new Date(),
+      }
+
+      setMessages((prev) => [...prev, assistantMessage])
+    } catch (error) {
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content: "I apologize, but I'm having trouble processing your request right now. Please try again in a moment.",
+        timestamp: new Date(),
+      }
+      setMessages((prev) => [...prev, errorMessage])
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault()
+      handleSendMessage()
+    }
+  }
+
+  const clearChat = () => {
+    setMessages([])
+  }
+
+  const quickQuestions = [
+    "How is my budget this month?",
+    "What are my biggest expenses?",
+    "How can I save more money?",
+    "Am I on track with my goals?",
+    "Give me financial advice",
+  ]
+
+  const context = getFinancialContext()
+
+  return (
+    <div className="space-y-6">
+      {/* Financial Overview Cards */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-600" />
+              <div>
+                <div className="text-lg font-bold text-green-700">₹{context.netWorth.toFixed(2)}</div>
+                <div className="text-xs text-green-600">Net Worth</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-blue-600" />
+              <div>
+                <div className="text-lg font-bold text-blue-700">₹{context.monthlyIncome.toFixed(2)}</div>
+                <div className="text-xs text-blue-600">This Month Income</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-orange-600" />
+              <div>
+                <div className="text-lg font-bold text-orange-700">₹{context.monthlyExpenses.toFixed(2)}</div>
+                <div className="text-xs text-orange-600">This Month Expenses</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-purple-600" />
+              <div>
+                <div className="text-lg font-bold text-purple-700">{context.activeGoals}</div>
+                <div className="text-xs text-purple-600">Active Goals</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Main Chat Interface */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">
+              <Bot className="h-5 w-5" />
+              AI Financial Assistant
+            </CardTitle>
+            <Button variant="outline" size="sm" onClick={clearChat}>
+              Clear Chat
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {/* Quick Questions */}
+          {messages.length === 0 && (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Quick questions to get started:</p>
+              <div className="flex flex-wrap gap-2">
+                {quickQuestions.map((question, index) => (
+                  <Button
+                    key={index}
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setInput(question)}
+                    className="text-xs"
+                  >
+                    {question}
+                  </Button>
+                ))}
+              </div>
+              <Separator />
+            </div>
+          )}
+
+          {/* Chat Messages */}
+          <ScrollArea className="h-96 w-full pr-4" ref={scrollAreaRef}>
+            <div className="space-y-4">
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex gap-3 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  {message.role === "assistant" && (
+                    <div className="flex-shrink-0">
+                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <Bot className="h-4 w-4 text-primary-foreground" />
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={`max-w-[80%] ${message.role === "user" ? "order-1" : ""}`}>
+                    <div
+                      className={`rounded-lg p-3 ${
+                        message.role === "user" ? "bg-primary text-primary-foreground ml-auto" : "bg-muted"
+                      }`}
+                    >
+                      <div className="whitespace-pre-wrap text-sm">{message.content}</div>
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-1 px-1">
+                      {message.timestamp.toLocaleTimeString()}
+                    </div>
+                  </div>
+
+                  {message.role === "user" && (
+                    <div className="flex-shrink-0 order-2">
+                      <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                        <User className="h-4 w-4 text-secondary-foreground" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {isLoading && (
+                <div className="flex gap-3 justify-start">
+                  <div className="flex-shrink-0">
+                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                      <Bot className="h-4 w-4 text-primary-foreground" />
+                    </div>
+                  </div>
+                  <div className="bg-muted rounded-lg p-3">
+                    <div className="flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span className="text-sm text-muted-foreground">AI is thinking...</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+
+          {/* Input Area */}
+          <div className="flex gap-2">
+            <Input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Ask me about your finances..."
+              disabled={isLoading}
+              className="flex-1"
+            />
+            <Button onClick={handleSendMessage} disabled={!input.trim() || isLoading} size="icon">
+              {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            </Button>
+          </div>
+
+          <div className="text-xs text-muted-foreground text-center">
+            💡 Ask about budgets, expenses, savings goals, or general financial advice
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+
+interface User {
+  name: string
+  username: string
+  email?: string
+}
+
+interface AuthContextType {
+  isAuthenticated: boolean
+  login: (username: string, password: string, twoFactorCode: string) => boolean
+  logout: () => void
+  user: User | null
+  updateUser: (updates: Partial<User>) => void
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined)
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [user, setUser] = useState<User | null>(null)
+
+  useEffect(() => {
+    // Check if user is already authenticated
+    const authStatus = localStorage.getItem("financeAppAuth")
+    const userData = localStorage.getItem("financeAppUser")
+    if (authStatus === "true" && userData) {
+      setIsAuthenticated(true)
+      setUser(JSON.parse(userData))
+    }
+  }, [])
+
+  const login = (username: string, password: string, twoFactorCode: string): boolean => {
+    // Simple authentication - in real app, this would be server-side
+    if (username === "admin" && password === "finance123" && twoFactorCode === "123456") {
+      const userData: User = {
+        name: username.charAt(0).toUpperCase() + username.slice(1),
+        username: username,
+      }
+      setIsAuthenticated(true)
+      setUser(userData)
+      localStorage.setItem("financeAppAuth", "true")
+      localStorage.setItem("financeAppUser", JSON.stringify(userData))
+      return true
+    }
+    return false
+  }
+
+  const updateUser = (updates: Partial<User>) => {
+    if (user) {
+      const updatedUser = { ...user, ...updates }
+      setUser(updatedUser)
+      localStorage.setItem("financeAppUser", JSON.stringify(updatedUser))
+    }
+  }
+
+  const logout = () => {
+    setIsAuthenticated(false)
+    setUser(null)
+    localStorage.removeItem("financeAppAuth")
+    localStorage.removeItem("financeAppUser")
+  }
+
+  return (
+    <AuthContext.Provider value={{ isAuthenticated, login, logout, user, updateUser }}>{children}</AuthContext.Provider>
+  )
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext)
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider")
+  }
+  return context
+}
+
+
+"use client"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Menu } from "lucide-react"
+import { useAuth } from "./auth-provider"
+import { useMobile } from "@/hooks/use-mobile"
+import { useLocalStorage } from "@/hooks/use-local-storage"
+import { AddExpenseForm } from "./add-expense-form"
+import { RecentExpenses } from "./recent-expenses"
+import { ExpenseSummary } from "./expense-summary"
+import { RemindersManager } from "./reminders-manager"
+import { GoalsManager } from "./goals-manager"
+import { IncomeManager } from "./income-manager"
+import { SettingsManager } from "./settings-manager"
+import { AIChatbot } from "./ai-chatbot"
+import type { Expense, Reminder, Goal, Income } from "@/lib/types"
+
+type ActiveSection = "home" | "expenses" | "summary" | "reminders" | "goals" | "income" | "settings" | "chatbot"
+
+export function Dashboard() {
+  const [activeSection, setActiveSection] = useState<ActiveSection>("home")
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { logout, user } = useAuth()
+  const isMobile = useMobile()
+
+  const [expenses, setExpenses] = useLocalStorage<Expense[]>("financeApp_expenses", [])
+  const [reminders, setReminders] = useLocalStorage<Reminder[]>("financeApp_reminders", [])
+  const [goals, setGoals] = useLocalStorage<Goal[]>("financeApp_goals", [])
+  const [monthlyIncome, setMonthlyIncome] = useLocalStorage<number>("financeApp_monthlyIncome", 0)
+  const [incomes, setIncomes] = useLocalStorage<Income[]>("financeApp_incomes", [])
+
+  const menuItems = [
+    { id: "home" as const, label: "Home", icon: "🏠" },
+    { id: "expenses" as const, label: "Add Expense", icon: "💸" },
+    { id: "summary" as const, label: "View Summary", icon: "📊" },
+    { id: "reminders" as const, label: "Reminders", icon: "⏰" },
+    { id: "goals" as const, label: "Goals", icon: "🎯" },
+    { id: "income" as const, label: "Income", icon: "💰" },
+    { id: "chatbot" as const, label: "AI Assistant", icon: "🤖" },
+    { id: "settings" as const, label: "Settings", icon: "⚙️" },
+  ]
+
+  const handleMenuClick = (sectionId: ActiveSection) => {
+    setActiveSection(sectionId)
+    if (isMobile) {
+      setSidebarOpen(false)
+    }
+  }
+
+  const handleCardClick = (sectionId: ActiveSection) => {
+    setActiveSection(sectionId)
+  }
+
+  const handleAddExpense = (expense: Expense) => {
+    setExpenses((prev) => [...prev, expense])
+  }
+
+  const handleAddReminder = (reminder: Reminder) => {
+    setReminders((prev) => [...prev, reminder])
+  }
+
+  const handleUpdateReminder = (id: string, updates: Partial<Reminder>) => {
+    setReminders((prev) => prev.map((reminder) => (reminder.id === id ? { ...reminder, ...updates } : reminder)))
+  }
+
+  const handleDeleteReminder = (id: string) => {
+    setReminders((prev) => prev.filter((reminder) => reminder.id !== id))
+  }
+
+  const handleAddGoal = (goal: Goal) => {
+    setGoals((prev) => [...prev, goal])
+  }
+
+  const handleUpdateGoal = (id: string, updates: Partial<Goal>) => {
+    setGoals((prev) => prev.map((goal) => (goal.id === id ? { ...goal, ...updates } : goal)))
+  }
+
+  const handleDeleteGoal = (id: string) => {
+    setGoals((prev) => prev.filter((goal) => goal.id !== id))
+  }
+
+  const handleAddIncome = (income: Income) => {
+    setIncomes((prev) => [...prev, income])
+  }
+
+  const handleDeleteIncome = (id: string) => {
+    setIncomes((prev) => prev.filter((income) => income.id !== id))
+  }
+
+  const now = new Date()
+  const lastWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000)
+  const lastMonth = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate())
+
+  const weeklySpending = expenses
+    .filter((expense) => new Date(expense.date) >= lastWeek)
+    .reduce((sum, expense) => sum + expense.amount, 0)
+
+  const monthlySpending = expenses
+    .filter((expense) => new Date(expense.date) >= lastMonth)
+    .reduce((sum, expense) => sum + expense.amount, 0)
+
+  const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+  const activeRemindersCount = reminders.filter((r) => !r.completed).length
+  const goalsCount = goals.length
+  const totalIncome = incomes.reduce((sum, income) => sum + income.amount, 0)
+
+  const SidebarContent = () => (
+    <nav className="space-y-2 p-4">
+      {menuItems.map((item) => (
+        <Button
+          key={item.id}
+          variant={activeSection === item.id ? "default" : "ghost"}
+          className="w-full justify-start gap-3 text-left"
+          onClick={() => handleMenuClick(item.id)}
+        >
+          <span className="text-lg">{item.icon}</span>
+          {item.label}
+        </Button>
+      ))}
+    </nav>
+  )
+
+  return (
+    <div className="min-h-screen bg-background transition-colors duration-200">
+      <header className="bg-card border-b border-border p-4 sticky top-0 z-40 transition-colors duration-200">
+        <div className="flex items-center justify-between max-w-7xl mx-auto">
+          <div className="flex items-center gap-3">
+            {isMobile && (
+              <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="sm">
+                    <Menu className="h-5 w-5" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-64 p-0">
+                  <div className="p-4 border-b">
+                    <h2 className="font-semibold text-primary">💸 Smart Finance AI</h2>
+                  </div>
+                  <SidebarContent />
+                </SheetContent>
+              </Sheet>
+            )}
+            <h1 className={`font-bold text-primary ${isMobile ? "text-lg" : "text-2xl"}`}>
+              {isMobile ? "💸 Smart Finance AI" : "💸 Smart Finance AI – Your Companion Guide & Maintenance Bot"}
+            </h1>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-muted-foreground hidden sm:block">Welcome, {user?.name}!</span>
+            <Button variant="outline" onClick={logout} size="sm">
+              {isMobile ? "🚪" : "Logout"}
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="flex max-w-7xl mx-auto">
+        {!isMobile && (
+          <aside className="w-64 bg-sidebar border-r border-sidebar-border min-h-[calc(100vh-73px)] transition-colors duration-200">
+            <SidebarContent />
+          </aside>
+        )}
+
+        <main className="flex-1 p-4 md:p-6 transition-colors duration-200">
+          {activeSection === "home" && (
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-lg md:text-xl">🏠 Home Dashboard</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    Welcome to Smart Finance AI! Use the {isMobile ? "menu" : "sidebar"} to navigate between different
+                    sections:
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <Card
+                      className="bg-gradient-to-br from-chart-1/10 to-chart-1/5 border-chart-1/20 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("expenses")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">💸</span>
+                          <div>
+                            <h3 className="font-semibold">Add Expense</h3>
+                            <p className="text-sm text-muted-foreground">Track your daily expenses</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card
+                      className="bg-gradient-to-br from-chart-2/10 to-chart-2/5 border-chart-2/20 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("summary")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">📊</span>
+                          <div>
+                            <h3 className="font-semibold">View Summary</h3>
+                            <p className="text-sm text-muted-foreground">See your spending patterns</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card
+                      className="bg-gradient-to-br from-chart-3/10 to-chart-3/5 border-chart-3/20 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("reminders")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">⏰</span>
+                          <div>
+                            <h3 className="font-semibold">Reminders</h3>
+                            <p className="text-sm text-muted-foreground">Set financial reminders</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card
+                      className="bg-gradient-to-br from-chart-4/10 to-chart-4/5 border-chart-4/20 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("goals")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">🎯</span>
+                          <div>
+                            <h3 className="font-semibold">Goals</h3>
+                            <p className="text-sm text-muted-foreground">Track your savings goals</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card
+                      className="bg-gradient-to-br from-chart-5/10 to-chart-5/5 border-chart-5/20 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("income")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">💰</span>
+                          <div>
+                            <h3 className="font-semibold">Income</h3>
+                            <p className="text-sm text-muted-foreground">Manage your monthly income</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card
+                      className="bg-gradient-to-br from-purple-100/50 to-purple-200/50 border-purple-200/50 cursor-pointer hover:shadow-md transition-shadow"
+                      onClick={() => handleCardClick("chatbot")}
+                    >
+                      <CardContent className="p-4">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">🤖</span>
+                          <div>
+                            <h3 className="font-semibold">AI Assistant</h3>
+                            <p className="text-sm text-muted-foreground">Get financial advice</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid gap-4 md:grid-cols-4">
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-primary">₹{totalExpenses.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">Total Expenses</div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-orange-600">₹{weeklySpending.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">Last Week</div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-blue-600">₹{monthlySpending.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">Last Month</div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-secondary">{activeRemindersCount}</div>
+                      <div className="text-sm text-muted-foreground">Active Reminders</div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">₹{totalIncome.toFixed(2)}</div>
+                      <div className="text-sm text-muted-foreground">Total Income</div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {expenses.length > 0 && <RecentExpenses expenses={expenses} />}
+            </div>
+          )}
+
+          {activeSection === "expenses" && (
+            <div className="space-y-6">
+              <AddExpenseForm onAddExpense={handleAddExpense} />
+              <RecentExpenses expenses={expenses} />
+            </div>
+          )}
+
+          {activeSection === "summary" && <ExpenseSummary expenses={expenses} />}
+
+          {activeSection === "reminders" && (
+            <RemindersManager
+              reminders={reminders}
+              onAddReminder={handleAddReminder}
+              onUpdateReminder={handleUpdateReminder}
+              onDeleteReminder={handleDeleteReminder}
+            />
+          )}
+
+          {activeSection === "goals" && (
+            <GoalsManager
+              goals={goals}
+              expenses={expenses}
+              onAddGoal={handleAddGoal}
+              onUpdateGoal={handleUpdateGoal}
+              onDeleteGoal={handleDeleteGoal}
+            />
+          )}
+
+          {activeSection === "income" && (
+            <IncomeManager incomes={incomes} onAddIncome={handleAddIncome} onDeleteIncome={handleDeleteIncome} />
+          )}
+
+          {activeSection === "settings" && <SettingsManager />}
+
+          {activeSection === "chatbot" && (
+            <AIChatbot expenses={expenses} incomes={incomes} goals={goals} reminders={reminders} />
+          )}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import { useState } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  LineChart,
+  Line,
+} from "recharts"
+import { Calendar, Filter, TrendingUp, Award } from "lucide-react"
+import type { Expense } from "@/lib/types"
+
+interface ExpenseSummaryProps {
+  expenses: Expense[]
+}
+
+const categoryEmojis = {
+  Food: "🍔",
+  Groceries: "🛒",
+  Medicines: "💊",
+  Bills: "📄",
+  Other: "📦",
+}
+
+const COLORS = {
+  Food: "#f59e0b", // amber-500
+  Groceries: "#10b981", // emerald-500
+  Medicines: "#ef4444", // red-500
+  Bills: "#3b82f6", // blue-500
+  Other: "#8b5cf6", // violet-500
+}
+
+const BAR_COLORS = {
+  Food: "#fbbf24", // amber-400
+  Groceries: "#34d399", // emerald-400
+  Medicines: "#f87171", // red-400
+  Bills: "#60a5fa", // blue-400
+  Other: "#a78bfa", // violet-400
+}
+
+export function ExpenseSummary({ expenses }: ExpenseSummaryProps) {
+  const [dateFilter, setDateFilter] = useState({
+    startDate: "",
+    endDate: "",
+  })
+  const [showFilters, setShowFilters] = useState(false)
+
+  const filteredExpenses = expenses.filter((expense) => {
+    if (!dateFilter.startDate && !dateFilter.endDate) return true
+
+    const expenseDate = new Date(expense.date)
+    const start = dateFilter.startDate ? new Date(dateFilter.startDate) : null
+    const end = dateFilter.endDate ? new Date(dateFilter.endDate) : null
+
+    if (start && expenseDate < start) return false
+    if (end && expenseDate > end) return false
+
+    return true
+  })
+
+  const clearFilters = () => {
+    setDateFilter({ startDate: "", endDate: "" })
+  }
+
+  // Calculate category totals
+  const categoryTotals = filteredExpenses.reduce(
+    (acc, expense) => {
+      acc[expense.category] = (acc[expense.category] || 0) + expense.amount
+      return acc
+    },
+    {} as Record<string, number>,
+  )
+
+  const topCategories = Object.entries(categoryTotals)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 3)
+    .map(([category, amount], index) => ({
+      category,
+      amount,
+      emoji: categoryEmojis[category as keyof typeof categoryEmojis],
+      rank: index + 1,
+      percentage: ((amount / Object.values(categoryTotals).reduce((sum, val) => sum + val, 0)) * 100).toFixed(1),
+    }))
+
+  // Prepare data for charts
+  const pieData = Object.entries(categoryTotals).map(([category, amount]) => ({
+    name: category,
+    value: amount,
+    emoji: categoryEmojis[category as keyof typeof categoryEmojis],
+    color: COLORS[category as keyof typeof COLORS],
+  }))
+
+  const barData = Object.entries(categoryTotals).map(([category, amount]) => ({
+    category,
+    amount,
+    emoji: categoryEmojis[category as keyof typeof categoryEmojis],
+  }))
+
+  const monthlyData = filteredExpenses.reduce(
+    (acc, expense) => {
+      const month = expense.date.substring(0, 7) // YYYY-MM format
+      acc[month] = (acc[month] || 0) + expense.amount
+      return acc
+    },
+    {} as Record<string, number>,
+  )
+
+  const monthlyChartData = Object.entries(monthlyData)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([month, amount], index, array) => {
+      const prevAmount = index > 0 ? array[index - 1][1] : 0
+      const change = prevAmount > 0 ? ((amount - prevAmount) / prevAmount) * 100 : 0
+
+      return {
+        month: new Date(month + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+        amount,
+        change: change.toFixed(1),
+        isIncrease: change > 0,
+      }
+    })
+
+  const dailyData = filteredExpenses.reduce(
+    (acc, expense) => {
+      acc[expense.date] = (acc[expense.date] || 0) + expense.amount
+      return acc
+    },
+    {} as Record<string, number>,
+  )
+
+  const lineChartData = Object.entries(dailyData)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, amount]) => ({
+      date: new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      amount,
+      fullDate: date,
+    }))
+
+  const totalExpenses = filteredExpenses.reduce((sum, expense) => sum + expense.amount, 0)
+
+  if (expenses.length === 0) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg md:text-xl">📊 Expense Summary</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="text-center py-8">
+            <div className="text-6xl mb-4">📊</div>
+            <h3 className="text-lg font-semibold mb-2">No Expenses Yet</h3>
+            <p className="text-muted-foreground">Add some expenses to see your spending summary and charts!</p>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2 text-lg md:text-xl">📊 Expense Summary</CardTitle>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowFilters(!showFilters)}
+              className="flex items-center gap-2"
+            >
+              <Filter className="h-4 w-4" />
+              Filters
+            </Button>
+          </div>
+        </CardHeader>
+        {showFilters && (
+          <CardContent className="pt-0">
+            <div className="flex gap-4 items-end">
+              <div className="space-y-2">
+                <Label htmlFor="startDate">Start Date</Label>
+                <Input
+                  id="startDate"
+                  type="date"
+                  value={dateFilter.startDate}
+                  onChange={(e) => setDateFilter((prev) => ({ ...prev, startDate: e.target.value }))}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="endDate">End Date</Label>
+                <Input
+                  id="endDate"
+                  type="date"
+                  value={dateFilter.endDate}
+                  onChange={(e) => setDateFilter((prev) => ({ ...prev, endDate: e.target.value }))}
+                />
+              </div>
+              <Button variant="outline" onClick={clearFilters}>
+                Clear
+              </Button>
+            </div>
+            {(dateFilter.startDate || dateFilter.endDate) && (
+              <p className="text-sm text-muted-foreground mt-2">
+                Showing {filteredExpenses.length} of {expenses.length} expenses
+              </p>
+            )}
+          </CardContent>
+        )}
+      </Card>
+
+      {/* Summary Stats */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">₹{totalExpenses.toFixed(2)}</div>
+              <div className="text-sm text-muted-foreground">Total Spent</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-secondary">{filteredExpenses.length}</div>
+              <div className="text-sm text-muted-foreground">Total Transactions</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-accent">
+                ₹{filteredExpenses.length > 0 ? (totalExpenses / filteredExpenses.length).toFixed(2) : "0.00"}
+              </div>
+              <div className="text-sm text-muted-foreground">Avg per Transaction</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-chart-1">{Object.keys(categoryTotals).length}</div>
+              <div className="text-sm text-muted-foreground">Categories Used</div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {topCategories.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Award className="h-5 w-5" />
+              Top 3 Spending Categories
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-3">
+              {topCategories.map((category) => (
+                <div key={category.category} className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                  <div className="text-2xl">{category.emoji}</div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold">#{category.rank}</span>
+                      <span>{category.category}</span>
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      ₹{category.amount.toFixed(2)} ({category.percentage}%)
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Charts */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Pie Chart */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">🥧 Spending by Category</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={pieData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    outerRadius={80}
+                    fill="#8884d8"
+                    dataKey="value"
+                  >
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[entry.name as keyof typeof COLORS]} />
+                    ))}
+                  </Pie>
+                  <Tooltip formatter={(value: number) => [`₹${value.toFixed(2)}`, "Amount"]} />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Bar Chart */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">📊 Category Breakdown</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={barData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis
+                    dataKey="category"
+                    tick={{ fontSize: 12 }}
+                    tickFormatter={(value) => `${categoryEmojis[value as keyof typeof categoryEmojis]} ${value}`}
+                  />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip formatter={(value: number) => [`₹${value.toFixed(2)}`, "Amount"]} />
+                  <Bar
+                    dataKey="amount"
+                    radius={[4, 4, 0, 0]}
+                    fill={(entry: any) => BAR_COLORS[entry.category as keyof typeof BAR_COLORS] || "#0891b2"}
+                  >
+                    {barData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={BAR_COLORS[entry.category as keyof typeof BAR_COLORS]} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {lineChartData.length > 1 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5" />
+              Daily Spending Trend
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={lineChartData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip
+                    formatter={(value: number) => [`₹${value.toFixed(2)}`, "Amount"]}
+                    labelFormatter={(label) => `Date: ${label}`}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="amount"
+                    stroke="#8b5cf6"
+                    strokeWidth={2}
+                    dot={{ fill: "#8b5cf6", strokeWidth: 2, r: 4 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {monthlyChartData.length > 1 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">📈 Monthly Spending Comparison</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={monthlyChartData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                  <YAxis tick={{ fontSize: 12 }} />
+                  <Tooltip
+                    formatter={(value: number, name: string) => {
+                      if (name === "amount") return [`₹${value.toFixed(2)}`, "Amount"]
+                      return [value, name]
+                    }}
+                    labelFormatter={(label) => `Month: ${label}`}
+                  />
+                  <Bar dataKey="amount" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="mt-4 grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+              {monthlyChartData.slice(-3).map((month, index) => (
+                <div key={month.month} className="flex items-center justify-between p-2 bg-muted/30 rounded">
+                  <span className="text-sm font-medium">{month.month}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">₹{month.amount.toFixed(2)}</span>
+                    {index > 0 && (
+                      <span
+                        className={`text-xs px-1 py-0.5 rounded ${
+                          month.isIncrease ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"
+                        }`}
+                      >
+                        {month.isIncrease ? "+" : ""}
+                        {month.change}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Detailed Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">📋 All Expenses</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
+            {filteredExpenses
+              .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+              .map((expense) => (
+                <div key={expense.id} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg">{categoryEmojis[expense.category]}</span>
+                    <div>
+                      <div className="font-medium">{expense.description || expense.category}</div>
+                      <div className="text-sm text-muted-foreground flex items-center gap-2">
+                        <Calendar className="h-3 w-3" />
+                        {expense.date}
+                        {expense.receiptName && (
+                          <Badge variant="outline" className="text-xs">
+                            📎 Receipt
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge
+                      variant="outline"
+                      style={{
+                        backgroundColor: `${COLORS[expense.category]}20`,
+                        borderColor: `${COLORS[expense.category]}40`,
+                        color: COLORS[expense.category],
+                      }}
+                    >
+                      {expense.category}
+                    </Badge>
+                    <div className="font-bold text-lg">₹{expense.amount.toFixed(2)}</div>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
+import { useToast } from "@/hooks/use-toast"
+import { Trash2, Target, Calendar } from "lucide-react"
+import type { Goal, Expense } from "@/lib/types"
+
+interface GoalsManagerProps {
+  goals: Goal[]
+  expenses: Expense[]
+  onAddGoal: (goal: Goal) => void
+  onUpdateGoal: (id: string, updates: Partial<Goal>) => void
+  onDeleteGoal: (id: string) => void
+}
+
+export function GoalsManager({ goals, expenses, onAddGoal, onUpdateGoal, onDeleteGoal }: GoalsManagerProps) {
+  const [name, setName] = useState("")
+  const [targetAmount, setTargetAmount] = useState("")
+  const [deadline, setDeadline] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [manualAmounts, setManualAmounts] = useState<Record<string, string>>({})
+  const { toast } = useToast()
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!name.trim() || !targetAmount || !deadline) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all fields.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    const target = Number.parseFloat(targetAmount)
+    if (target <= 0) {
+      toast({
+        title: "Invalid Amount",
+        description: "Target amount must be greater than 0.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsLoading(true)
+
+    const goal: Goal = {
+      id: Date.now().toString(),
+      name: name.trim(),
+      targetAmount: target,
+      currentAmount: 0,
+      deadline,
+    }
+
+    // Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    onAddGoal(goal)
+
+    // Reset form
+    setName("")
+    setTargetAmount("")
+    setDeadline("")
+    setIsLoading(false)
+
+    toast({
+      title: "Goal Created! 🎯",
+      description: `Savings goal "${name}" has been set for ₹${target}`,
+    })
+  }
+
+  const handleAddToGoal = (goalId: string, amount: number) => {
+    const goal = goals.find((g) => g.id === goalId)
+    if (!goal) return
+
+    const newAmount = Math.min(goal.currentAmount + amount, goal.targetAmount)
+    onUpdateGoal(goalId, { currentAmount: newAmount })
+
+    toast({
+      title: "Progress Updated! 💰",
+      description: `Added ₹${amount} to "${goal.name}"`,
+    })
+  }
+
+  const handleDelete = (id: string, name: string) => {
+    onDeleteGoal(id)
+    toast({
+      title: "Goal Deleted",
+      description: `"${name}" has been removed from your goals`,
+    })
+  }
+
+  // Calculate total expenses (money that's NOT available for savings)
+  const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0)
+
+  // Calculate goal statistics
+  const totalGoalTarget = goals.reduce((sum, goal) => sum + goal.targetAmount, 0)
+  const totalGoalProgress = goals.reduce((sum, goal) => sum + goal.currentAmount, 0)
+  const completedGoals = goals.filter((goal) => goal.currentAmount >= goal.targetAmount).length
+
+  const getGoalStatus = (goal: Goal) => {
+    const progress = (goal.currentAmount / goal.targetAmount) * 100
+    const daysUntilDeadline = Math.ceil(
+      (new Date(goal.deadline).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24),
+    )
+
+    if (progress >= 100) return { status: "completed", color: "chart-2", message: "🎉 Goal Achieved!" }
+    if (daysUntilDeadline < 0) return { status: "overdue", color: "destructive", message: "⚠️ Deadline Passed" }
+    if (daysUntilDeadline <= 7) return { status: "urgent", color: "chart-1", message: "🔥 Deadline Soon" }
+    if (progress >= 75) return { status: "on-track", color: "chart-4", message: "📈 On Track" }
+    if (progress >= 50) return { status: "progress", color: "chart-3", message: "🚀 Making Progress" }
+    return { status: "behind", color: "chart-5", message: "💪 Keep Going" }
+  }
+
+  const getFeedback = (totalSpent: number, totalSaved: number) => {
+    const spendingRatio = totalSaved > 0 ? totalSpent / totalSaved : 0
+
+    if (totalSaved === 0 && totalSpent === 0) {
+      return { message: "Start tracking your expenses and set your first savings goal!", type: "neutral" }
+    }
+
+    if (totalSaved === 0) {
+      return { message: "You're spending but not saving. Consider setting a savings goal!", type: "warning" }
+    }
+
+    if (spendingRatio < 2) {
+      return { message: "Excellent! You're saving more than you're spending. Keep it up! 🌟", type: "success" }
+    } else if (spendingRatio < 4) {
+      return { message: "Good balance! You're on track with your savings goals. 👍", type: "good" }
+    } else if (spendingRatio < 8) {
+      return { message: "Consider reducing expenses to meet your savings goals faster. 💡", type: "caution" }
+    } else {
+      return { message: "You're overspending! Focus on cutting expenses to reach your goals. ⚠️", type: "warning" }
+    }
+  }
+
+  const feedback = getFeedback(totalExpenses, totalGoalProgress)
+
+  const handleManualAmountAdd = (goalId: string) => {
+    const amountStr = manualAmounts[goalId]
+    if (!amountStr || !amountStr.trim()) {
+      toast({
+        title: "Invalid Amount",
+        description: "Please enter a valid amount.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    const amount = Number.parseFloat(amountStr)
+    if (isNaN(amount) || amount <= 0) {
+      toast({
+        title: "Invalid Amount",
+        description: "Please enter a positive number.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    handleAddToGoal(goalId, amount)
+    setManualAmounts((prev) => ({ ...prev, [goalId]: "" }))
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Add New Goal */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg md:text-xl">🎯 Set New Savings Goal</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="goalName">Goal Name *</Label>
+                <Input
+                  id="goalName"
+                  placeholder="e.g., Emergency Fund, Vacation, New Laptop..."
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="targetAmount">Target Amount (₹) *</Label>
+                <Input
+                  id="targetAmount"
+                  type="number"
+                  placeholder="50000"
+                  value={targetAmount}
+                  onChange={(e) => setTargetAmount(e.target.value)}
+                  min="1"
+                  step="0.01"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="deadline">Target Date *</Label>
+              <Input
+                id="deadline"
+                type="date"
+                value={deadline}
+                onChange={(e) => setDeadline(e.target.value)}
+                min={new Date().toISOString().split("T")[0]}
+                required
+              />
+            </div>
+
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Creating Goal..." : "Create Goal 🎯"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Financial Overview */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">💰 Financial Overview</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-4">
+            <div className="text-center p-4 bg-chart-1/10 rounded-lg">
+              <div className="text-2xl font-bold text-chart-1">₹{totalExpenses.toFixed(2)}</div>
+              <div className="text-sm text-muted-foreground">Total Spent</div>
+            </div>
+            <div className="text-center p-4 bg-chart-2/10 rounded-lg">
+              <div className="text-2xl font-bold text-chart-2">₹{totalGoalProgress.toFixed(2)}</div>
+              <div className="text-sm text-muted-foreground">Total Saved</div>
+            </div>
+            <div className="text-center p-4 bg-chart-4/10 rounded-lg">
+              <div className="text-2xl font-bold text-chart-4">₹{totalGoalTarget.toFixed(2)}</div>
+              <div className="text-sm text-muted-foreground">Goal Target</div>
+            </div>
+            <div className="text-center p-4 bg-chart-3/10 rounded-lg">
+              <div className="text-2xl font-bold text-chart-3">{completedGoals}</div>
+              <div className="text-sm text-muted-foreground">Goals Achieved</div>
+            </div>
+          </div>
+
+          <div
+            className={`mt-4 p-4 rounded-lg ${
+              feedback.type === "success"
+                ? "bg-chart-2/10 border border-chart-2/20"
+                : feedback.type === "good"
+                  ? "bg-chart-4/10 border border-chart-4/20"
+                  : feedback.type === "caution"
+                    ? "bg-chart-1/10 border border-chart-1/20"
+                    : feedback.type === "warning"
+                      ? "bg-destructive/10 border border-destructive/20"
+                      : "bg-muted/50"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5" />
+              <span className="font-medium">Financial Health Check:</span>
+            </div>
+            <p className="mt-1 text-sm">{feedback.message}</p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Goals List */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">🎯 Your Savings Goals</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {goals.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-6xl mb-4">🎯</div>
+              <h3 className="text-lg font-semibold mb-2">No Goals Set Yet</h3>
+              <p className="text-muted-foreground">
+                Create your first savings goal above to start tracking your progress!
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {goals.map((goal) => {
+                const progress = (goal.currentAmount / goal.targetAmount) * 100
+                const remaining = goal.targetAmount - goal.currentAmount
+                const daysUntilDeadline = Math.ceil(
+                  (new Date(goal.deadline).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24),
+                )
+                const status = getGoalStatus(goal)
+
+                return (
+                  <div key={goal.id} className="p-4 border rounded-lg space-y-3">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-lg">{goal.name}</h3>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                          <Calendar className="h-4 w-4" />
+                          <span>
+                            Target:{" "}
+                            {new Date(goal.deadline).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            })}
+                          </span>
+                          <span>
+                            (
+                            {daysUntilDeadline > 0
+                              ? `${daysUntilDeadline} days left`
+                              : `${Math.abs(daysUntilDeadline)} days overdue`}
+                            )
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge
+                          variant="outline"
+                          className={`bg-${status.color}/10 text-${status.color} border-${status.color}/20`}
+                        >
+                          {status.message}
+                        </Badge>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDelete(goal.id, goal.name)}
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>
+                          Progress: ₹{goal.currentAmount.toFixed(2)} / ₹{goal.targetAmount.toFixed(2)}
+                        </span>
+                        <span>{progress.toFixed(1)}%</span>
+                      </div>
+                      <Progress value={progress} className="h-2" />
+                      {remaining > 0 && (
+                        <p className="text-sm text-muted-foreground">
+                          ₹{remaining.toFixed(2)} remaining to reach your goal
+                        </p>
+                      )}
+                    </div>
+
+                    {progress < 100 && (
+                      <div className="space-y-3">
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" onClick={() => handleAddToGoal(goal.id, 100)}>
+                            +₹100
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToGoal(goal.id, 500)}>
+                            +₹500
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToGoal(goal.id, 1000)}>
+                            +₹1000
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleAddToGoal(goal.id, remaining)}
+                            disabled={remaining <= 0}
+                          >
+                            Complete Goal
+                          </Button>
+                        </div>
+                        <div className="flex gap-2 items-end">
+                          <div className="flex-1">
+                            <Label htmlFor={`manual-${goal.id}`} className="text-sm">
+                              Add Custom Amount
+                            </Label>
+                            <Input
+                              id={`manual-${goal.id}`}
+                              type="number"
+                              placeholder="Enter amount..."
+                              value={manualAmounts[goal.id] || ""}
+                              onChange={(e) => setManualAmounts((prev) => ({ ...prev, [goal.id]: e.target.value }))}
+                              min="0.01"
+                              step="0.01"
+                              className="mt-1"
+                            />
+                          </div>
+                          <Button
+                            size="sm"
+                            onClick={() => handleManualAmountAdd(goal.id)}
+                            disabled={!manualAmounts[goal.id]?.trim()}
+                          >
+                            Add Amount
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Badge } from "@/components/ui/badge"
+import { Trash2, Plus, TrendingUp, Calendar, DollarSign } from "lucide-react"
+import type { Income } from "@/lib/types"
+
+interface IncomeManagerProps {
+  incomes: Income[]
+  onAddIncome: (income: Income) => void
+  onDeleteIncome: (id: string) => void
+}
+
+export function IncomeManager({ incomes, onAddIncome, onDeleteIncome }: IncomeManagerProps) {
+  const [showForm, setShowForm] = useState(false)
+  const [formData, setFormData] = useState({
+    source: "" as Income["source"],
+    amount: "",
+    date: new Date().toISOString().split("T")[0],
+    description: "",
+    isRecurring: false,
+    frequency: "" as Income["frequency"],
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    if (!formData.source || !formData.amount) {
+      return
+    }
+
+    const newIncome: Income = {
+      id: Date.now().toString(),
+      source: formData.source,
+      amount: Number.parseFloat(formData.amount),
+      date: formData.date,
+      description: formData.description,
+      isRecurring: formData.isRecurring,
+      frequency: formData.isRecurring ? formData.frequency : undefined,
+    }
+
+    onAddIncome(newIncome)
+    setFormData({
+      source: "" as Income["source"],
+      amount: "",
+      date: new Date().toISOString().split("T")[0],
+      description: "",
+      isRecurring: false,
+      frequency: "" as Income["frequency"],
+    })
+    setShowForm(false)
+  }
+
+  const totalIncome = incomes.reduce((sum, income) => sum + income.amount, 0)
+  const monthlyRecurringIncome = incomes
+    .filter((income) => income.isRecurring && income.frequency === "Monthly")
+    .reduce((sum, income) => sum + income.amount, 0)
+
+  const currentMonth = new Date().toISOString().slice(0, 7)
+  const thisMonthIncome = incomes
+    .filter((income) => income.date.startsWith(currentMonth))
+    .reduce((sum, income) => sum + income.amount, 0)
+
+  const getSourceIcon = (source: Income["source"]) => {
+    switch (source) {
+      case "Salary":
+        return "💼"
+      case "Freelance":
+        return "💻"
+      case "Business":
+        return "🏢"
+      case "Investment":
+        return "📈"
+      case "Other":
+        return "💰"
+      default:
+        return "💰"
+    }
+  }
+
+  const getFrequencyColor = (frequency?: Income["frequency"]) => {
+    switch (frequency) {
+      case "Weekly":
+        return "bg-green-100 text-green-800"
+      case "Monthly":
+        return "bg-blue-100 text-blue-800"
+      case "Quarterly":
+        return "bg-purple-100 text-purple-800"
+      case "Yearly":
+        return "bg-orange-100 text-orange-800"
+      default:
+        return "bg-gray-100 text-gray-800"
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <TrendingUp className="h-5 w-5" />
+            Income Overview
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="text-center p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg">
+              <DollarSign className="h-8 w-8 text-green-600 mx-auto mb-2" />
+              <div className="text-2xl font-bold text-green-700">₹{totalIncome.toFixed(2)}</div>
+              <div className="text-sm text-green-600">Total Income</div>
+            </div>
+            <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
+              <Calendar className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+              <div className="text-2xl font-bold text-blue-700">₹{thisMonthIncome.toFixed(2)}</div>
+              <div className="text-sm text-blue-600">This Month</div>
+            </div>
+            <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg">
+              <TrendingUp className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+              <div className="text-2xl font-bold text-purple-700">₹{monthlyRecurringIncome.toFixed(2)}</div>
+              <div className="text-sm text-purple-600">Monthly Recurring</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="flex items-center gap-2">💰 Income Management</CardTitle>
+            <Button onClick={() => setShowForm(!showForm)} className="gap-2">
+              <Plus className="h-4 w-4" />
+              Add Income
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {showForm && (
+            <form onSubmit={handleSubmit} className="space-y-4 mb-6 p-4 bg-muted/50 rounded-lg">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="source">Income Source</Label>
+                  <Select
+                    value={formData.source}
+                    onValueChange={(value) => setFormData((prev) => ({ ...prev, source: value as Income["source"] }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select income source" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Salary">💼 Salary</SelectItem>
+                      <SelectItem value="Freelance">💻 Freelance</SelectItem>
+                      <SelectItem value="Business">🏢 Business</SelectItem>
+                      <SelectItem value="Investment">📈 Investment</SelectItem>
+                      <SelectItem value="Other">💰 Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="amount">Amount (₹)</Label>
+                  <Input
+                    id="amount"
+                    type="number"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={formData.amount}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, amount: e.target.value }))}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="date">Date</Label>
+                  <Input
+                    id="date"
+                    type="date"
+                    value={formData.date}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, date: e.target.value }))}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="description">Description (Optional)</Label>
+                  <Input
+                    id="description"
+                    placeholder="e.g., Monthly salary, Project payment"
+                    value={formData.description}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="recurring"
+                  checked={formData.isRecurring}
+                  onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, isRecurring: checked as boolean }))}
+                />
+                <Label htmlFor="recurring">This is a recurring income</Label>
+              </div>
+
+              {formData.isRecurring && (
+                <div className="space-y-2">
+                  <Label htmlFor="frequency">Frequency</Label>
+                  <Select
+                    value={formData.frequency}
+                    onValueChange={(value) =>
+                      setFormData((prev) => ({ ...prev, frequency: value as Income["frequency"] }))
+                    }
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select frequency" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Weekly">Weekly</SelectItem>
+                      <SelectItem value="Monthly">Monthly</SelectItem>
+                      <SelectItem value="Quarterly">Quarterly</SelectItem>
+                      <SelectItem value="Yearly">Yearly</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              <div className="flex gap-2">
+                <Button type="submit">Add Income</Button>
+                <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
+                  Cancel
+                </Button>
+              </div>
+            </form>
+          )}
+
+          <div className="space-y-3">
+            {incomes.length === 0 ? (
+              <div className="text-center py-8 text-muted-foreground">
+                <TrendingUp className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                <p>No income entries yet. Add your first income source!</p>
+              </div>
+            ) : (
+              incomes
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                .map((income) => (
+                  <Card key={income.id} className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{getSourceIcon(income.source)}</span>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">{income.source}</span>
+                            {income.isRecurring && (
+                              <Badge className={getFrequencyColor(income.frequency)}>{income.frequency}</Badge>
+                            )}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            {new Date(income.date).toLocaleDateString()}
+                            {income.description && ` • ${income.description}`}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-lg font-bold text-green-600">+₹{income.amount.toFixed(2)}</span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => onDeleteIncome(income.id)}
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </Card>
+                ))
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { useAuth } from "./auth-provider"
+
+export function LoginForm() {
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+  const [twoFactorCode, setTwoFactorCode] = useState("")
+  const [error, setError] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const { login } = useAuth()
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setError("")
+
+    // Simulate loading delay
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    const success = login(username, password, twoFactorCode)
+
+    if (!success) {
+      setError("Invalid credentials. Use username: admin, password: finance123 and 2FA code: 123456")
+    }
+
+    setIsLoading(false)
+  }
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/10 p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader className="text-center">
+          <CardTitle className="text-2xl font-bold text-primary">💸 Smart Finance AI</CardTitle>
+          <CardDescription>Your Companion Guide & Maintenance Bot</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="username">Username</Label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="twoFactor">2FA Code</Label>
+              <Input
+                id="twoFactor"
+                type="text"
+                placeholder="Enter 6-digit code"
+                value={twoFactorCode}
+                onChange={(e) => setTwoFactorCode(e.target.value)}
+                maxLength={6}
+                required
+              />
+            </div>
+
+            {error && (
+              <Alert variant="destructive">
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Signing In..." : "Sign In 🔐"}
+            </Button>
+          </form>
+
+          <div className="mt-4 p-3 bg-muted rounded-lg text-sm text-muted-foreground">
+            <p className="font-medium">Demo Credentials:</p>
+            <p>Username: admin</p>
+            <p>Password: finance123</p>
+            <p>2FA Code: 123456</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import type { Expense } from "@/lib/types"
+
+interface RecentExpensesProps {
+  expenses: Expense[]
+}
+
+const categoryEmojis = {
+  Food: "🍔",
+  Groceries: "🛒",
+  Medicines: "💊",
+  Bills: "📄",
+  Other: "📦",
+}
+
+const categoryColors = {
+  Food: "bg-chart-1/10 text-chart-1 border-chart-1/20",
+  Groceries: "bg-chart-2/10 text-chart-2 border-chart-2/20",
+  Medicines: "bg-chart-3/10 text-chart-3 border-chart-3/20",
+  Bills: "bg-chart-4/10 text-chart-4 border-chart-4/20",
+  Other: "bg-chart-5/10 text-chart-5 border-chart-5/20",
+}
+
+export function RecentExpenses({ expenses }: RecentExpensesProps) {
+  const recentExpenses = expenses.slice(-5).reverse()
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg">📋 Recent Expenses</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {recentExpenses.length === 0 ? (
+          <p className="text-muted-foreground text-center py-4">No expenses added yet. Add your first expense above!</p>
+        ) : (
+          <div className="space-y-3">
+            {recentExpenses.map((expense) => (
+              <div key={expense.id} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+                <div className="flex items-center gap-3">
+                  <span className="text-lg">{categoryEmojis[expense.category]}</span>
+                  <div>
+                    <div className="font-medium">{expense.description || expense.category}</div>
+                    <div className="text-sm text-muted-foreground">{expense.date}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className={categoryColors[expense.category]}>
+                    {expense.category}
+                  </Badge>
+                  <div className="font-bold text-lg">₹{expense.amount.toFixed(2)}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+
+
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { Badge } from "@/components/ui/badge"
+import { Checkbox } from "@/components/ui/checkbox"
+import { useToast } from "@/hooks/use-toast"
+import { Trash2, Calendar } from "lucide-react"
+import type { Reminder } from "@/lib/types"
+
+interface RemindersManagerProps {
+  reminders: Reminder[]
+  onAddReminder: (reminder: Reminder) => void
+  onUpdateReminder: (id: string, updates: Partial<Reminder>) => void
+  onDeleteReminder: (id: string) => void
+}
+
+export function RemindersManager({
+  reminders,
+  onAddReminder,
+  onUpdateReminder,
+  onDeleteReminder,
+}: RemindersManagerProps) {
+  const [text, setText] = useState("")
+  const [date, setDate] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const { toast } = useToast()
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!text.trim() || !date) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in both reminder text and date.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setIsLoading(true)
+
+    const reminder: Reminder = {
+      id: Date.now().toString(),
+      text: text.trim(),
+      date,
+      completed: false,
+    }
+
+    // Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    onAddReminder(reminder)
+
+    // Reset form
+    setText("")
+    setDate("")
+    setIsLoading(false)
+
+    toast({
+      title: "Reminder Added! ⏰",
+      description: `Reminder set for ${new Date(date).toLocaleDateString()}`,
+    })
+  }
+
+  const handleToggleComplete = (id: string, completed: boolean) => {
+    onUpdateReminder(id, { completed })
+    toast({
+      title: completed ? "Reminder Completed! ✅" : "Reminder Reopened",
+      description: completed ? "Great job staying on track!" : "Reminder marked as pending",
+    })
+  }
+
+  const handleDelete = (id: string) => {
+    onDeleteReminder(id)
+    toast({
+      title: "Reminder Deleted",
+      description: "Reminder has been removed from your list",
+    })
+  }
+
+  // Sort reminders: incomplete first, then by date
+  const sortedReminders = [...reminders].sort((a, b) => {
+    if (a.completed !== b.completed) {
+      return a.completed ? 1 : -1
+    }
+    return new Date(a.date).getTime() - new Date(b.date).getTime()
+  })
+
+  // Get upcoming reminders (next 7 days)
+  const today = new Date()
+  const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)
+  const upcomingReminders = reminders.filter(
+    (r) => !r.completed && new Date(r.date) >= today && new Date(r.date) <= nextWeek,
+  )
+
+  // Get overdue reminders
+  const overdueReminders = reminders.filter((r) => !r.completed && new Date(r.date) < today)
+
+  const getDateStatus = (dateStr: string, completed: boolean) => {
+    const reminderDate = new Date(dateStr)
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    reminderDate.setHours(0, 0, 0, 0)
+
+    if (completed) return "completed"
+    if (reminderDate < today) return "overdue"
+    if (reminderDate.getTime() === today.getTime()) return "today"
+    if (reminderDate <= new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000)) return "upcoming"
+    return "future"
+  }
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "completed":
+        return (
+          <Badge variant="outline" className="bg-chart-2/10 text-chart-2 border-chart-2/20">
+            ✅ Completed
+          </Badge>
+        )
+      case "overdue":
+        return (
+          <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20">
+            ⚠️ Overdue
+          </Badge>
+        )
+      case "today":
+        return (
+          <Badge variant="outline" className="bg-chart-1/10 text-chart-1 border-chart-1/20">
+            📅 Today
+          </Badge>
+        )
+      case "upcoming":
+        return (
+          <Badge variant="outline" className="bg-chart-4/10 text-chart-4 border-chart-4/20">
+            🔜 Upcoming
+          </Badge>
+        )
+      default:
+        return (
+          <Badge variant="outline" className="bg-muted text-muted-foreground">
+            📆 Future
+          </Badge>
+        )
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Add New Reminder */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg md:text-xl">⏰ Add New Reminder</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="reminderText">Reminder Text *</Label>
+              <Textarea
+                id="reminderText"
+                placeholder="e.g., Pay EMI ₹2000, Submit tax documents, Review insurance policy..."
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                rows={3}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="reminderDate">Due Date *</Label>
+              <Input
+                id="reminderDate"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                min={new Date().toISOString().split("T")[0]}
+                required
+              />
+            </div>
+
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? "Adding Reminder..." : "Add Reminder ⏰"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Quick Stats */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary">{reminders.filter((r) => !r.completed).length}</div>
+              <div className="text-sm text-muted-foreground">Active Reminders</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-destructive">{overdueReminders.length}</div>
+              <div className="text-sm text-muted-foreground">Overdue</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-chart-1">{upcomingReminders.length}</div>
+              <div className="text-sm text-muted-foreground">This Week</div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-chart-2">{reminders.filter((r) => r.completed).length}</div>
+              <div className="text-sm text-muted-foreground">Completed</div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Reminders List */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">📋 All Reminders</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {reminders.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-6xl mb-4">⏰</div>
+              <h3 className="text-lg font-semibold mb-2">No Reminders Yet</h3>
+              <p className="text-muted-foreground">Add your first financial reminder above!</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {sortedReminders.map((reminder) => {
+                const status = getDateStatus(reminder.date, reminder.completed)
+                return (
+                  <div
+                    key={reminder.id}
+                    className={`flex items-start gap-3 p-4 rounded-lg border ${
+                      reminder.completed ? "bg-muted/30" : "bg-card"
+                    }`}
+                  >
+                    <Checkbox
+                      checked={reminder.completed}
+                      onCheckedChange={(checked) => handleToggleComplete(reminder.id, checked as boolean)}
+                      className="mt-1"
+                    />
+
+                    <div className="flex-1 min-w-0">
+                      <div className={`font-medium ${reminder.completed ? "line-through text-muted-foreground" : ""}`}>
+                        {reminder.text}
+                      </div>
+                      <div className="flex items-center gap-2 mt-1">
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground">
+                          {new Date(reminder.date).toLocaleDateString("en-US", {
+                            weekday: "short",
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </span>
+                        {getStatusBadge(status)}
+                      </div>
+                    </div>
+
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDelete(reminder.id)}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+"use client"
+
+import type React from "react"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+import { Separator } from "@/components/ui/separator"
+import { Badge } from "@/components/ui/badge"
+import { useTheme } from "next-themes"
+import { useAuth } from "./auth-provider"
+import { useLocalStorage } from "@/hooks/use-local-storage"
+import { Settings, User, Shield, Mail, Bell, Download, Save, Eye, EyeOff } from "lucide-react"
+
+export function SettingsManager() {
+  const { user, updateUser } = useAuth()
+  const { theme, setTheme } = useTheme()
+  const [showPassword, setShowPassword] = useState(false)
+  const [showNewPassword, setShowNewPassword] = useState(false)
+
+  // Settings state
+  const [emailNotifications, setEmailNotifications] = useLocalStorage("financeApp_emailNotifications", true)
+  const [pushNotifications, setPushNotifications] = useLocalStorage("financeApp_pushNotifications", true)
+  const [autoBackup, setAutoBackup] = useLocalStorage("financeApp_autoBackup", false)
+
+  // Form states
+  const [profileForm, setProfileForm] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+    username: user?.username || "",
+  })
+
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  })
+
+  const [emailForm, setEmailForm] = useState({
+    email: "",
+    smtpServer: "",
+    smtpPort: "",
+    smtpUsername: "",
+    smtpPassword: "",
+  })
+
+  const handleProfileUpdate = (e: React.FormEvent) => {
+    e.preventDefault()
+    updateUser(profileForm)
+    // Show success message (in real app, you'd use a toast)
+    alert("Profile updated successfully!")
+  }
+
+  const handlePasswordChange = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      alert("New passwords don't match!")
+      return
+    }
+
+    if (passwordForm.newPassword.length < 6) {
+      alert("Password must be at least 6 characters long!")
+      return
+    }
+
+    // In real app, this would validate current password and update on server
+    alert("Password changed successfully!")
+    setPasswordForm({
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    })
+  }
+
+  const handleEmailConnection = (e: React.FormEvent) => {
+    e.preventDefault()
+    // In real app, this would test and save email connection
+    alert("Email connection configured successfully!")
+  }
+
+  const exportData = () => {
+    const data = {
+      expenses: localStorage.getItem("financeApp_expenses"),
+      incomes: localStorage.getItem("financeApp_incomes"),
+      goals: localStorage.getItem("financeApp_goals"),
+      reminders: localStorage.getItem("financeApp_reminders"),
+      settings: {
+        emailNotifications,
+        pushNotifications,
+        autoBackup,
+      },
+    }
+
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `finance-data-${new Date().toISOString().split("T")[0]}.json`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
+  const clearAllData = () => {
+    if (confirm("Are you sure you want to clear all data? This action cannot be undone.")) {
+      localStorage.removeItem("financeApp_expenses")
+      localStorage.removeItem("financeApp_incomes")
+      localStorage.removeItem("financeApp_goals")
+      localStorage.removeItem("financeApp_reminders")
+      localStorage.removeItem("financeApp_monthlyIncome")
+      alert("All data cleared successfully!")
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Settings className="h-5 w-5" />
+            Settings
+          </CardTitle>
+        </CardHeader>
+      </Card>
+
+      {/* Profile Settings */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <User className="h-5 w-5" />
+            Profile Settings
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleProfileUpdate} className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="name">Full Name</Label>
+                <Input
+                  id="name"
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, name: e.target.value }))}
+                  placeholder="Enter your full name"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="username">Username</Label>
+                <Input
+                  id="username"
+                  value={profileForm.username}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, username: e.target.value }))}
+                  placeholder="Enter your username"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email Address</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={profileForm.email}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, email: e.target.value }))}
+                  placeholder="Enter your email"
+                />
+              </div>
+            </div>
+            <Button type="submit" className="gap-2">
+              <Save className="h-4 w-4" />
+              Update Profile
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Security Settings */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Shield className="h-5 w-5" />
+            Security Settings
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handlePasswordChange} className="space-y-4">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="currentPassword">Current Password</Label>
+                <div className="relative">
+                  <Input
+                    id="currentPassword"
+                    type={showPassword ? "text" : "password"}
+                    value={passwordForm.currentPassword}
+                    onChange={(e) => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))}
+                    placeholder="Enter current password"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="newPassword">New Password</Label>
+                  <div className="relative">
+                    <Input
+                      id="newPassword"
+                      type={showNewPassword ? "text" : "password"}
+                      value={passwordForm.newPassword}
+                      onChange={(e) => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))}
+                      placeholder="Enter new password"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      onClick={() => setShowNewPassword(!showNewPassword)}
+                    >
+                      {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                  <Input
+                    id="confirmPassword"
+                    type="password"
+                    value={passwordForm.confirmPassword}
+                    onChange={(e) => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))}
+                    placeholder="Confirm new password"
+                  />
+                </div>
+              </div>
+            </div>
+            <Button type="submit" className="gap-2">
+              <Shield className="h-4 w-4" />
+              Change Password
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Email Connection Settings */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Mail className="h-5 w-5" />
+            Email Connection
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleEmailConnection} className="space-y-4">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="emailAddress">Email Address</Label>
+                <Input
+                  id="emailAddress"
+                  type="email"
+                  value={emailForm.email}
+                  onChange={(e) => setEmailForm((prev) => ({ ...prev, email: e.target.value }))}
+                  placeholder="your-email@example.com"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="smtpServer">SMTP Server</Label>
+                <Input
+                  id="smtpServer"
+                  value={emailForm.smtpServer}
+                  onChange={(e) => setEmailForm((prev) => ({ ...prev, smtpServer: e.target.value }))}
+                  placeholder="smtp.gmail.com"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="smtpPort">SMTP Port</Label>
+                <Input
+                  id="smtpPort"
+                  value={emailForm.smtpPort}
+                  onChange={(e) => setEmailForm((prev) => ({ ...prev, smtpPort: e.target.value }))}
+                  placeholder="587"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="smtpUsername">SMTP Username</Label>
+                <Input
+                  id="smtpUsername"
+                  value={emailForm.smtpUsername}
+                  onChange={(e) => setEmailForm((prev) => ({ ...prev, smtpUsername: e.target.value }))}
+                  placeholder="your-email@example.com"
+                />
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <Label htmlFor="smtpPassword">SMTP Password</Label>
+                <Input
+                  id="smtpPassword"
+                  type="password"
+                  value={emailForm.smtpPassword}
+                  onChange={(e) => setEmailForm((prev) => ({ ...prev, smtpPassword: e.target.value }))}
+                  placeholder="App password or email password"
+                />
+              </div>
+            </div>
+            <Button type="submit" className="gap-2">
+              <Mail className="h-4 w-4" />
+              Test & Save Connection
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Notification Settings */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Bell className="h-5 w-5" />
+            Notifications
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Email Notifications</Label>
+                <p className="text-sm text-muted-foreground">Receive email alerts for reminders and goals</p>
+              </div>
+              <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Push Notifications</Label>
+                <p className="text-sm text-muted-foreground">Receive browser notifications</p>
+              </div>
+              <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Auto Backup</Label>
+                <p className="text-sm text-muted-foreground">Automatically backup your data weekly</p>
+              </div>
+              <Switch checked={autoBackup} onCheckedChange={setAutoBackup} />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Data Management */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Download className="h-5 w-5" />
+            Data Management
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Export Data</Label>
+                <p className="text-sm text-muted-foreground">Download all your financial data as JSON</p>
+              </div>
+              <Button onClick={exportData} variant="outline" className="gap-2 bg-transparent">
+                <Download className="h-4 w-4" />
+                Export
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* App Information */}
+      <Card>
+        <CardHeader>
+          <CardTitle>App Information</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span className="text-sm text-muted-foreground">Version</span>
+              <Badge variant="secondary">1.0.0</Badge>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-sm text-muted-foreground">Last Updated</span>
+              <span className="text-sm">September 2025</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-sm text-muted-foreground">Developer</span>
+              <span className="text-sm">Code Titans</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+
+
+"use client"
+
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
+import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  // Prevent hydration mismatch
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="sm" className="w-9 h-9">
+        <div className="h-4 w-4" />
+      </Button>
+    )
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      className="w-9 h-9 transition-all duration-200 hover:bg-accent hover:text-accent-foreground"
+    >
+      {theme === "light" ? (
+        <Moon className="h-4 w-4 transition-all duration-200" />
+      ) : (
+        <Sun className="h-4 w-4 transition-all duration-200" />
+      )}
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  )
+}
+
+
+"use client"
+
+import { useState, useEffect } from "react"
+
+export function useLocalStorage<T>(key: string, initialValue: T) {
+  const [storedValue, setStoredValue] = useState<T>(initialValue)
+
+  useEffect(() => {
+    try {
+      const item = window.localStorage.getItem(key)
+      if (item) {
+        setStoredValue(JSON.parse(item))
+      }
+    } catch (error) {
+      console.error(`Error reading localStorage key "${key}":`, error)
+    }
+  }, [key])
+
+  const setValue = (value: T | ((val: T) => T)) => {
+    try {
+      const valueToStore = value instanceof Function ? value(storedValue) : value
+      setStoredValue(valueToStore)
+      window.localStorage.setItem(key, JSON.stringify(valueToStore))
+    } catch (error) {
+      console.error(`Error setting localStorage key "${key}":`, error)
+    }
+  }
+
+  return [storedValue, setValue] as const
+}
+
+
+"use client"
+
+import * as React from "react"
+
+const MOBILE_BREAKPOINT = 768
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+    const onChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+    mql.addEventListener("change", onChange)
+    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
+
+  return !!isMobile
+}
+
+export const useMobile = useIsMobile
+
+
+export interface Expense {
+  id: string
+  category: "Food" | "Groceries" | "Medicines" | "Bills" | "Other"
+  amount: number
+  date: string
+  description?: string
+  receiptUrl?: string
+  receiptName?: string
+}
+
+export interface Reminder {
+  id: string
+  text: string
+  date: string
+  completed: boolean
+}
+
+export interface Goal {
+  id: string
+  name: string
+  targetAmount: number
+  currentAmount: number
+  deadline: string
+}
+
+export interface Income {
+  id: string
+  source: "Salary" | "Freelance" | "Business" | "Investment" | "Other"
+  amount: number
+  date: string
+  description?: string
+  isRecurring: boolean
+  frequency?: "Weekly" | "Monthly" | "Quarterly" | "Yearly"
+}
+
+
+
+{
+  "name": "my-v0-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@radix-ui/react-accordion": "1.2.2",
+    "@radix-ui/react-alert-dialog": "1.1.4",
+    "@radix-ui/react-aspect-ratio": "1.1.1",
+    "@radix-ui/react-avatar": "1.1.2",
+    "@radix-ui/react-checkbox": "1.1.3",
+    "@radix-ui/react-collapsible": "1.1.2",
+    "@radix-ui/react-context-menu": "2.2.4",
+    "@radix-ui/react-dialog": "1.1.4",
+    "@radix-ui/react-dropdown-menu": "2.1.4",
+    "@radix-ui/react-hover-card": "1.1.4",
+    "@radix-ui/react-label": "2.1.1",
+    "@radix-ui/react-menubar": "1.1.4",
+    "@radix-ui/react-navigation-menu": "1.2.3",
+    "@radix-ui/react-popover": "1.1.4",
+    "@radix-ui/react-progress": "1.1.1",
+    "@radix-ui/react-radio-group": "1.2.2",
+    "@radix-ui/react-scroll-area": "1.2.2",
+    "@radix-ui/react-select": "2.1.4",
+    "@radix-ui/react-separator": "1.1.1",
+    "@radix-ui/react-slider": "1.2.2",
+    "@radix-ui/react-slot": "1.1.1",
+    "@radix-ui/react-switch": "1.1.2",
+    "@radix-ui/react-tabs": "1.1.2",
+    "@radix-ui/react-toast": "1.2.4",
+    "@radix-ui/react-toggle": "1.1.1",
+    "@radix-ui/react-toggle-group": "1.1.1",
+    "@radix-ui/react-tooltip": "1.1.6",
+    "@vercel/analytics": "1.3.1",
+    "autoprefixer": "^10.4.20",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "1.0.4",
+    "date-fns": "4.1.0",
+    "embla-carousel-react": "8.5.1",
+    "geist": "^1.3.1",
+    "input-otp": "1.4.1",
+    "lucide-react": "^0.454.0",
+    "next": "14.2.25",
+    "next-themes": "^0.4.6",
+    "react": "^19",
+    "react-day-picker": "9.8.0",
+    "react-dom": "^19",
+    "react-hook-form": "^7.60.0",
+    "react-resizable-panels": "^2.1.7",
+    "recharts": "2.15.4",
+    "sonner": "^1.7.4",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7",
+    "vaul": "^0.9.9",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.9",
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "postcss": "^8.5",
+    "tailwindcss": "^4.1.9",
+    "tw-animate-css": "1.3.3",
+    "typescript": "^5"
+  }
+}
